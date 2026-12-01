@@ -130,6 +130,7 @@ Through this project, I aim to strengthen my practical skills in:
 - Building practical, user-focused software.
 
 ---
+
+**Author:
+Maha Irfan | Computer Engineering Student
 **
-Author:****
-Maha Irfan | Computer Engineering Student**
