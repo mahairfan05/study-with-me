@@ -131,6 +131,4 @@ Through this project, I aim to strengthen my practical skills in:
 
 ---
 
-**Author:
-Maha Irfan | Computer Engineering Student
-**
+## Author: Maha Irfan | Computer Engineering Student
