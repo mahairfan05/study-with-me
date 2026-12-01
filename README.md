@@ -8,15 +8,14 @@ An interactive academic productivity platform built with React, Node.js, and CSS
 - **Light and Dark Mode:** Theme switching using React state and CSS custom properties.
 - **Dashboard Statistics:** Reusable cards displaying study hours, daily goals, streaks, and completed tasks.
 - **Responsive Layout:** CSS Grid and responsive breakpoints for different screen sizes.
-
-### Planned Features
-- **Interactive Study Planner:** Schedule study sessions, manage deadlines, and organize weekly goals.
+- - **Interactive Study Planner:** Schedule study sessions, manage deadlines, and organize weekly goals.
 - **Focus Room:** Focus timer with customizable study durations and session tracking.
 - **Study Together:** Invite friends, discover study partners, and collaborate in shared study rooms.
-- **Progress Analytics:** Visualize study habits, productivity trends, and subject-wise progress.
-- **Achievements and Badges:** Track milestones and celebrate consistency.
-- **AI Study Partner:** Generate summaries, flashcards, quizzes, and explanations using LLM integration.
+- - **AI Study Partner:** Generate summaries, flashcards, quizzes, and explanations using LLM integration.
 
+### Planned Features
+- **Progress Analytics:** Visualize study habits, productivity trends, and subject-wise progress.
+- **Supabase Integeration:**
 ## Tech Stack
 
 | Technology | Purpose |
