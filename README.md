@@ -3,19 +3,15 @@ An interactive academic productivity platform built with React, Node.js, and CSS
 
 ## Features
 
-### Implemented
-- **Sidebar Navigation:** Organized navigation across the application.
+- **Sidebar Navigation:** Allows the user to explore features and navigation across the application.
 - **Light and Dark Mode:** Theme switching using React state and CSS custom properties.
 - **Dashboard Statistics:** Reusable cards displaying study hours, daily goals, streaks, and completed tasks.
 - **Responsive Layout:** CSS Grid and responsive breakpoints for different screen sizes.
 - **Interactive Study Planner:** Schedule study sessions, manage deadlines, and organize weekly goals.
 - **Focus Room:** Focus timer with customizable study durations and session tracking.
 - **Study Together:** Invite friends, discover study partners, and collaborate in shared study rooms.
-- **AI Study Partner:** Generate summaries, flashcards, quizzes, and explanations using LLM integration.
+- **AI Study Partner:** Generate summaries, and explanations of pDFs, Images and texts using LLM integration.
 
-### Planned Features
-- **Progress Analytics:** Visualize study habits, productivity trends, and subject-wise progress.
-- **Supabase Integeration:**
 ## Tech Stack
 
 | Technology | Purpose |
@@ -27,74 +23,6 @@ An interactive academic productivity platform built with React, Node.js, and CSS
 | Express.js | Backend API |
 | Supabase | Planned database and authentication integration |
 | LLM APIs | Planned AI-powered learning features |
-
-## Project Structure
-
-```text
-study-with-me/
-│
-├── frontend/
-│   └── src/
-│       ├── assets/
-│       ├── components/
-│       │   ├── Sidebar.jsx
-│       │   ├── Sidebar.css
-│       │   ├── StatCard.jsx
-│       │   └── StatCard.css
-│       ├── pages/
-│       ├── App.jsx
-│       ├── App.css
-│       ├── index.css
-│       └── main.jsx
-│
-└── backend/
-    └── server.js
-```
-
-*The project structure will expand as additional features are implemented.*
-
-## Getting Started
-
-### Prerequisites
-- Node.js
-- npm
-- Git
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/YOUR-USERNAME/study-with-me.git
-```
-
-### 2. Run the frontend
-
-```bash
-cd study-with-me/frontend
-npm install
-npm run dev
-```
-
-Open the local URL provided by Vite, usually:
-
-```text
-http://localhost:5173
-```
-
-### 3. Run the backend
-
-Open another terminal:
-
-```bash
-cd study-with-me/backend
-npm install
-npm run dev
-```
-
-The Express server runs on:
-
-```text
-http://localhost:5000
-```
 
 ## Development Approach
 
@@ -114,20 +42,8 @@ Current development priorities include:
 
 **Status: Actively in Development**
 
-The initial frontend foundation and dashboard components are implemented. Additional interactive features, backend integration, database connectivity, and AI capabilities are planned for upcoming development stages.
-
-## Learning Goals
-
-Through this project, I aim to strengthen my practical skills in:
-
-- Full-stack web development.
-- React component architecture.
-- Frontend and backend integration.
-- Database management.
-- API development.
-- AI-powered application development.
-- Building practical, user-focused software.
-
+The initial frontend creation has been completed. 
+The supaabase integeration and deployment is in process
 ---
 
 ## Author: Maha Irfan | Computer Engineering Student
