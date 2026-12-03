@@ -1,0 +1,425 @@
+.ai-study-partner {
+    padding: 10px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    color: var(--text);
+    box-sizing: border-box;
+}
+
+.ai-partner-header {
+    margin-bottom: 12px;
+    flex-shrink: 0;
+}
+
+.ai-partner-header h2 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.ai-partner-header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.ai-chat-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    height: calc(100vh - 220px);
+    max-height: 650px;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.ai-chat-welcome {
+    text-align: center;
+    padding: 30px 20px 18px;
+    flex-shrink: 0;
+}
+
+.ai-chat-welcome h3 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.ai-chat-welcome p {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 450px;
+    margin: auto;
+    line-height: 1.6;
+}
+
+.ai-chat-messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.ai-chat-input-area {
+    display: flex;
+    gap: 12px;
+    padding: 18px;
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.ai-chat-input-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    font-size: 14px;
+}
+
+.ai-chat-input-area input:focus {
+    border-color: var(--secondary);
+}
+
+.ai-chat-input-area input::placeholder {
+    color: var(--muted);
+}
+
+.ai-chat-input-area button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 12px;
+    background: var(--secondary);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    flex-shrink: 0;
+}
+
+.ai-chat-input-area button:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+}
+
+/* Dark Mode */
+
+.dark-mode .ai-chat-container {
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+.dark-mode .ai-chat-input-area {
+    border-top-color: var(--border);
+}
+
+.dark-mode .ai-chat-input-area input {
+    background: #111827;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+    .ai-study-partner {
+        padding: 10px 12px 15px;
+    }
+
+    .ai-partner-header h2 {
+        font-size: 22px;
+    }
+
+    .ai-chat-container {
+        height: calc(100vh - 190px);
+        min-height: 350px;
+    }
+
+    .ai-chat-welcome {
+        padding: 22px 15px 15px;
+    }
+
+    .ai-chat-input-area {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .ai-chat-input-area input {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    .ai-chat-input-area button {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+}
+
+/* Chat Messages */
+
+.chat-message {
+    max-width: 70%;
+    width: fit-content;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.chat-message.user {
+    margin-left: auto;
+    background: var(--secondary);
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.chat-message.assistant {
+    margin-right: auto;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-bottom-left-radius: 4px;
+}
+
+/* Mobile Messages */
+
+@media (max-width: 600px) {
+    .chat-message {
+        max-width: 88%;
+        font-size: 13px;
+    }
+}
+
+/* Student Learning Profile */
+
+.ai-partner-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Student Learning Profile */
+
+.ai-partner-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.student-profile-btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 10px;
+    background: var(--secondary);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.student-profile-btn:hover {
+    opacity: 0.85;
+}
+
+.student-profile-form {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 14px;
+}
+
+.student-profile-form h3,
+.student-profile-form p {
+    grid-column: 1 / -1;
+}
+
+.student-profile-form h3 {
+    margin: 0;
+    color: var(--text);
+    font-size: 17px;
+}
+
+.student-profile-form p {
+    margin: -5px 0 2px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.student-profile-form input,
+.student-profile-form select,
+.student-profile-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+    outline: none;
+    min-width: 0;
+}
+
+.student-profile-form textarea {
+    grid-column: 1 / -1;
+    min-height: 55px;
+    resize: vertical;
+}
+
+.student-profile-form input:focus,
+.student-profile-form select:focus,
+.student-profile-form textarea:focus {
+    border-color: var(--secondary);
+}
+
+.student-profile-form input::placeholder,
+.student-profile-form textarea::placeholder {
+    color: var(--muted);
+}
+
+@media (max-width: 600px) {
+    .ai-partner-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .student-profile-form {
+        grid-template-columns: 1fr;
+        padding: 14px;
+    }
+
+    .student-profile-form textarea {
+        grid-column: auto;
+    }
+}
+
+.selected-file {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+    margin: 10px 0;
+    background: #f1edff;
+    border-radius: 10px;
+    width: 100%;
+}
+
+.selected-file span {
+    flex: 1;
+    font-size: 13px;
+    color: #554477;
+    overflow-wrap: anywhere;
+}
+
+.selected-file button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #8b72cf;
+    color: white;
+}
+
+.selected-file button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* FILE UPLOAD */
+
+.ai-chat-input-area {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* File selector */
+
+.ai-chat-input-area input[type="file"] {
+    max-width: 100%;
+    padding: 9px;
+    border: 1px dashed #b9a5e8;
+    border-radius: 10px;
+    background: #f8f5ff;
+    color: #66558a;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* Selected file */
+
+.selected-file {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 14px;
+    background: #f1edff;
+    border: 1px solid #e0d5fa;
+    border-radius: 12px;
+}
+
+.selected-file span {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: #554477;
+    font-size: 13px;
+}
+
+.selected-file button {
+    padding: 8px 13px;
+    border: none;
+    border-radius: 8px;
+    background: #8b72cf;
+    color: white;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.selected-file button:hover {
+    background: #7358b7;
+}
+
+.selected-file button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Upload loading message */
+
+.chat-message.assistant {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .ai-chat-input-area {
+        gap: 8px;
+    }
+
+    .ai-chat-input-area input[type="file"] {
+        width: 100%;
+    }
+
+    .selected-file {
+        gap: 8px;
+    }
+}

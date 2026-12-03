@@ -1,0 +1,446 @@
+/* MAIN STUDY PLANNER */
+
+.study-planner {
+    margin-top: 30px;
+    width: 100%;
+}
+
+/* WELCOME HEADER */
+
+.planner-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.planner-welcome h2 {
+    color: var(--text, #1f2937);
+    font-size: 22px;
+    margin: 0 0 8px;
+}
+
+.planner-welcome p {
+    color: var(--text-secondary, #6b7280);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.add-session-btn {
+    padding: 12px 20px;
+    background: #7c3aed;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.add-session-btn:hover {
+    background: #6d28d9;
+}
+
+/* OVERVIEW CARDS */
+
+.planner-overview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.planner-card {
+    background: var(--card-bg, #ffffff);
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.planner-card span {
+    color: var(--text-secondary, #6b7280);
+    font-size: 14px;
+}
+
+.planner-card h3 {
+    color: var(--text, #1f2937);
+    font-size: 26px;
+    margin: 12px 0 6px;
+}
+
+.planner-card p {
+    color: var(--text-secondary, #6b7280);
+    font-size: 13px;
+    margin: 0;
+}
+
+/* SESSION FORM */
+
+.session-form {
+    background: var(--card-bg, #ffffff);
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.session-form h3 {
+    color: var(--text, #1f2937);
+    font-size: 19px;
+    margin: 0 0 22px;
+}
+
+.session-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.session-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.session-form-group label {
+    color: var(--text, #1f2937);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.session-form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border, #d1d5db);
+    border-radius: 8px;
+    background: var(--card-bg, #ffffff);
+    color: var(--text, #1f2937);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.session-form-group input:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12);
+}
+
+/* FORM BUTTONS */
+
+.session-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.cancel-session-btn,
+.save-session-btn {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.cancel-session-btn {
+    background: var(--bg, #f3f4f6);
+    color: var(--text, #374151);
+}
+
+.cancel-session-btn:hover {
+    background: #e5e7eb;
+}
+
+.save-session-btn {
+    background: #7c3aed;
+    color: white;
+}
+
+.save-session-btn:hover {
+    background: #6d28d9;
+}
+
+/* CALENDAR SECTION */
+
+.calendar-section {
+    background: var(--card-bg, #ffffff);
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.calendar-header h3 {
+    color: var(--text, #1f2937);
+    font-size: 19px;
+    margin: 0 0 6px;
+}
+
+.calendar-header p {
+    color: var(--text-secondary, #6b7280);
+    font-size: 14px;
+    margin: 0;
+}
+
+/* CALENDAR CONTROLS */
+
+.calendar-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.calendar-controls button {
+    padding: 9px 13px;
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: 7px;
+    background: var(--card-bg, #ffffff);
+    color: var(--text, #374151);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.calendar-controls button:hover {
+    background: #ede9fe;
+    color: #7c3aed;
+    border-color: #c4b5fd;
+}
+
+/* CALENDAR GRID */
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.calendar-weekday {
+    text-align: center;
+    padding: 12px 4px;
+    color: var(--text-secondary, #6b7280);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.calendar-day {
+    min-height: 115px;
+    padding: 10px;
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: 8px;
+    background: var(--card-bg, #ffffff);
+    color: var(--text, #374151);
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    overflow-wrap: anywhere;
+}
+
+.calendar-day:hover {
+    border-color: #a78bfa;
+    background: rgba(139, 92, 246, 0.05);
+}
+
+.calendar-day.today {
+    border: 2px solid #8b5cf6;
+}
+
+.calendar-day.selected {
+    background: #f5f3ff;
+    border: 2px solid #7c3aed;
+}
+
+/* CALENDAR SESSION */
+
+.calendar-session {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 9px;
+    padding: 8px;
+    background: #ede9fe;
+    border-left: 3px solid #8b5cf6;
+    border-radius: 5px;
+    color: #5b21b6;
+    cursor: default;
+}
+
+.calendar-session strong {
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.calendar-session span {
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+/* EDIT AND DELETE BUTTONS */
+
+.session-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 5px;
+}
+
+.session-actions button {
+    padding: 5px 8px;
+    border: none;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.edit-session-btn {
+    background: #ddd6fe;
+    color: #6d28d9;
+}
+
+.edit-session-btn:hover {
+    background: #c4b5fd;
+}
+
+.delete-session-btn {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.delete-session-btn:hover {
+    background: #fecaca;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .planner-overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .calendar-day {
+        min-height: 100px;
+        padding: 7px;
+    }
+}
+
+@media (max-width: 650px) {
+    .planner-overview {
+        grid-template-columns: 1fr;
+    }
+
+    .session-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .calendar-section {
+        padding: 12px;
+        overflow-x: auto;
+    }
+
+    .calendar-grid {
+        min-width: 520px;
+    }
+
+    .calendar-header {
+        flex-wrap: wrap;
+    }
+
+    .calendar-day {
+        min-height: 90px;
+    }
+
+    .planner-welcome {
+        align-items: flex-start;
+    }
+}
+
+
+/* STUDY PLANNER - DARK MODE */
+
+.dark-mode .planner-card,
+.dark-mode .session-form,
+.dark-mode .calendar-section {
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+.dark-mode .planner-card span,
+.dark-mode .planner-card p,
+.dark-mode .calendar-header p {
+    color: var(--muted);
+}
+
+.dark-mode .session-form-group input {
+    background: #111827;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.dark-mode .calendar-controls button,
+.dark-mode .calendar-day {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.dark-mode .calendar-controls button:hover {
+    background: #312E46;
+    color: #DDD6FE;
+    border-color: #8B5CF6;
+}
+
+.dark-mode .calendar-day:hover {
+    background: #252D40;
+}
+
+.dark-mode .calendar-day.selected {
+    background: #312E46;
+    border-color: #A78BFA;
+    color: #FFFFFF;
+}
+
+.dark-mode .calendar-day.today {
+    border-color: #A78BFA;
+}
+
+.dark-mode .calendar-session {
+    background: #312E46;
+    color: #DDD6FE;
+    border-left-color: #A78BFA;
+}
+
+.dark-mode .edit-session-btn {
+    background: #4C3B70;
+    color: #DDD6FE;
+}
+
+.dark-mode .delete-session-btn {
+    background: #4B252D;
+    color: #FCA5A5;
+}
+
+.dark-mode .cancel-session-btn {
+    background: #374151;
+    color: #F3F4F6;
+}
+
+.dark-mode .cancel-session-btn:hover {
+    background: #4B5563;
+}

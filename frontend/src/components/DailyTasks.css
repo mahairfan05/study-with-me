@@ -1,0 +1,151 @@
+.daily-tasks {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    width: 100%;
+}
+
+.tasks-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.tasks-header h3 {
+    color: var(--text);
+    font-size: 17px;
+    margin: 0;
+}
+
+.tasks-header p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.task-count {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.task-progress {
+    height: 7px;
+    background: var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 22px;
+}
+
+.task-progress-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.add-task-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.add-task-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    font-size: 13px;
+}
+
+.add-task-form input:focus {
+    border-color: var(--primary);
+}
+
+.add-task-form button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.add-task-form button:hover {
+    opacity: 0.9;
+}
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.task-label {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--text);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.task-label input {
+    accent-color: var(--primary);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+.delete-task {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 2px 8px;
+}
+
+.delete-task:hover {
+    color: #EF4444;
+}
+
+.empty-tasks {
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    padding: 15px 0;
+}
+
+@media (max-width: 500px) {
+    .tasks-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .add-task-form {
+        flex-direction: column;
+    }
+}
