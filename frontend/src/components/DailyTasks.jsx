@@ -1,46 +1,118 @@
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { supabase } from '../lib/supabaseClient';
 import './DailyTasks.css';
 
-const initialTasks = [
-    { id: 1, title: 'Complete AI assignment', completed: false },
-    { id: 2, title: 'Revise Operating Systems', completed: true },
-    { id: 3, title: 'Practice React components', completed: false },
-];
-
 function DailyTasks() {
-    const [tasks, setTasks] = useState(initialTasks);
+    const [tasks, setTasks] = useState([]);
     const [newTask, setNewTask] = useState('');
+    const [loading, setLoading] = useState(true);
+
+    // Get today's date in local time
+    const getToday = () => {
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, '0');
+        const day = String(today.getDate()).padStart(2, '0');
+
+        return `${year}-${month}-${day}`;
+    };
+
+    // Load today's tasks from Supabase
+    useEffect(() => {
+        const fetchTasks = async () => {
+            const { data: { user }, error: userError } =
+                await supabase.auth.getUser();
+
+            if (userError || !user) {
+                setLoading(false);
+                return;
+            }
+
+            const { data, error } = await supabase
+                .from('daily_tasks')
+                .select('*')
+                .eq('user_id', user.id)
+                .eq('task_date', getToday())
+                .order('created_at', { ascending: true });
+
+            if (error) {
+                console.error('Error loading tasks:', error.message);
+            } else {
+                setTasks(data || []);
+            }
+
+            setLoading(false);
+        };
+
+        fetchTasks();
+    }, []);
 
     // Add a new task
-    const addTask = (e) => {
+    const addTask = async (e) => {
         e.preventDefault();
 
         if (newTask.trim() === '') return;
 
-        const task = {
-            id: Date.now(),
-            title: newTask,
-            completed: false,
-        };
+        const { data: { user }, error: userError } =
+            await supabase.auth.getUser();
 
-        setTasks([...tasks, task]);
+        if (userError || !user) {
+            alert('Please login first.');
+            return;
+        }
+
+        const { data, error } = await supabase
+            .from('daily_tasks')
+            .insert({
+                user_id: user.id,
+                title: newTask.trim(),
+                completed: false,
+                task_date: getToday()
+            })
+            .select()
+            .single();
+
+        if (error) {
+            alert(error.message);
+            return;
+        }
+
+        setTasks([...tasks, data]);
         setNewTask('');
     };
 
     // Mark a task as completed or incomplete
-    const toggleTask = (id) => {
-        setTasks(
-            tasks.map((task) =>
-                task.id === id
-                    ? { ...task, completed: !task.completed }
-                    : task
-            )
-        );
+    const toggleTask = async (id, completed) => {
+        const { error } = await supabase
+            .from('daily_tasks')
+            .update({ completed: !completed })
+            .eq('id', id);
+
+        if (error) {
+            alert(error.message);
+            return;
+        }
+
+        setTasks(tasks.map((task) =>
+            task.id === id
+                ? { ...task, completed: !completed }
+                : task
+        ));
     };
 
     // Delete a task
-    const deleteTask = (id) => {
+    const deleteTask = async (id) => {
+        const { error } = await supabase
+            .from('daily_tasks')
+            .delete()
+            .eq('id', id);
+
+        if (error) {
+            alert(error.message);
+            return;
+        }
+
         setTasks(tasks.filter((task) => task.id !== id));
     };
 
@@ -51,10 +123,9 @@ function DailyTasks() {
 
     const totalTasks = tasks.length;
 
-    const progress =
-        totalTasks === 0
-            ? 0
-            : (completedTasks / totalTasks) * 100;
+    const progress = totalTasks === 0
+        ? 0
+        : (completedTasks / totalTasks) * 100;
 
     return (
         <div className="daily-tasks">
@@ -89,7 +160,9 @@ function DailyTasks() {
             </form>
 
             <div className="task-list">
-                {tasks.length === 0 ? (
+                {loading ? (
+                    <p>Loading tasks...</p>
+                ) : tasks.length === 0 ? (
                     <p className="empty-tasks">
                         No tasks yet. Add your first task!
                     </p>
@@ -101,7 +174,9 @@ function DailyTasks() {
                                 <input
                                     type="checkbox"
                                     checked={task.completed}
-                                    onChange={() => toggleTask(task.id)}
+                                    onChange={() =>
+                                        toggleTask(task.id, task.completed)
+                                    }
                                 />
 
                                 <span

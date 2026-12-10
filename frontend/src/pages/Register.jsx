@@ -34,6 +34,12 @@ const Register = ({ onSwitchToLogin }) => {
             return;
         }
 
+        // Check if this email is already registered
+        if (data.user && data.user.identities?.length === 0) {
+            setError('An account with this email already exists. Please login instead.');
+            return;
+        }
+
         setSuccess(
             data.session
                 ? 'Account created successfully!'

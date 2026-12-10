@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import './FocusRoom.css';
+import { supabase } from '../lib/supabaseClient';
 
 function FocusRoom() {
     const [minutes, setMinutes] = useState(25);
@@ -15,6 +16,29 @@ function FocusRoom() {
         if (secondsLeft === 0) {
             setIsRunning(false);
             setCompletedSessions(previous => previous + 1);
+
+            const saveCompletedSession = async () => {
+                const { data: { user }, error: userError } =
+                    await supabase.auth.getUser();
+
+                if (userError || !user) {
+                    console.error('User not found:', userError);
+                    return;
+                }
+
+                const { error } = await supabase
+                    .from('focus_sessions')
+                    .insert({
+                        user_id: user.id,
+                        duration_minutes: minutes
+                    });
+
+                if (error) {
+                    console.error('Error saving focus session:', error);
+                }
+            };
+
+            saveCompletedSession();
             return;
         }
 
@@ -25,6 +49,31 @@ function FocusRoom() {
         return () => clearTimeout(timer);
     }, [isRunning, secondsLeft]);
 
+    useEffect(() => {
+        const loadTodaySessions = async () => {
+            const { data: { user } } = await supabase.auth.getUser();
+
+            if (!user) return;
+
+            const today = new Date().toLocaleDateString('en-CA');
+
+            const { data, error } = await supabase
+                .from('focus_sessions')
+                .select('id')
+                .eq('user_id', user.id)
+                .gte('completed_at', `${today}T00:00:00`)
+                .lt('completed_at', `${today}T23:59:59.999`);
+
+            if (error) {
+                console.error('Error loading focus sessions:', error);
+                return;
+            }
+
+            setCompletedSessions(data.length);
+        };
+
+        loadTodaySessions();
+    }, []);
     const selectDuration = (value) => {
         setIsRunning(false);
         setMinutes(value);

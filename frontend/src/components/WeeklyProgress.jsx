@@ -1,4 +1,6 @@
 
+import { useEffect, useState } from 'react';
+
 import {
     BarChart,
     Bar,
@@ -9,35 +11,106 @@ import {
     ResponsiveContainer,
 } from 'recharts';
 
+import { supabase } from '../lib/supabaseClient';
 import './WeeklyProgress.css';
 
-const weeklyData = [
-    { day: 'Mon', hours: 2.5 },
-    { day: 'Tue', hours: 3 },
-    { day: 'Wed', hours: 1.5 },
-    { day: 'Thu', hours: 4 },
-    { day: 'Fri', hours: 3.5 },
-    { day: 'Sat', hours: 5 },
-    { day: 'Sun', hours: 2 },
-];
-
 function WeeklyProgress() {
+    const [weeklyData, setWeeklyData] = useState([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const loadWeeklyProgress = async () => {
+            const { data: { user }, error: userError } =
+                await supabase.auth.getUser();
+
+            if (userError || !user) {
+                setLoading(false);
+                return;
+            }
+
+            const today = new Date();
+            const startDate = new Date(today);
+            startDate.setDate(today.getDate() - 6);
+
+            const formatDate = (date) => {
+                const year = date.getFullYear();
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const day = String(date.getDate()).padStart(2, '0');
+
+                return `${year}-${month}-${day}`;
+            };
+
+            const start = formatDate(startDate);
+            const end = formatDate(today);
+
+            const { data, error } = await supabase
+                .from('focus_sessions')
+                .select('duration_minutes, completed_at')
+                .eq('user_id', user.id)
+                .gte('completed_at', `${start}T00:00:00`)
+                .lte('completed_at', `${end}T23:59:59.999`);
+
+            if (error) {
+                console.error('Weekly progress error:', error);
+                setLoading(false);
+                return;
+            }
+
+            const days = [];
+
+            for (let i = 0; i < 7; i++) {
+                const date = new Date(startDate);
+                date.setDate(startDate.getDate() + i);
+
+                const dateString = formatDate(date);
+
+                const dailySessions = data.filter(session =>
+                    formatDate(new Date(session.completed_at)) === dateString
+                );
+
+                const actualHours = dailySessions.reduce(
+                    (total, session) =>
+                        total + session.duration_minutes / 60,
+                    0
+                );
+
+                days.push({
+                    date: dateString,
+                    day: date.toLocaleDateString('en-US', {
+                        weekday: 'short',
+                    }),
+                    actual: Number(actualHours.toFixed(2)),
+                    sessions: dailySessions.length,
+                });
+            }
+
+            setWeeklyData(days);
+            setLoading(false);
+        };
+
+        loadWeeklyProgress();
+    }, []);
 
     const totalHours = weeklyData.reduce(
-        (total, day) => total + day.hours,
+        (total, day) => total + day.actual,
         0
     );
 
-    const averageHours = (
-        totalHours / weeklyData.length
-    ).toFixed(1);
+    const averageHours = (totalHours / 7).toFixed(1);
 
     const mostProductiveDay = weeklyData.reduce(
-        (bestDay, currentDay) =>
-            currentDay.hours > bestDay.hours
-                ? currentDay
-                : bestDay
+        (best, current) =>
+            current.actual > best.actual ? current : best,
+        { day: '—', actual: 0 }
     );
+
+    if (loading) {
+        return (
+            <div className="weekly-progress">
+                Loading weekly progress...
+            </div>
+        );
+    }
 
     return (
         <div className="weekly-progress">
@@ -45,7 +118,7 @@ function WeeklyProgress() {
             <div className="weekly-header">
                 <div>
                     <h3>Weekly Progress</h3>
-                    <p>Your study activity this week</p>
+                    <p>Your actual study activity this week</p>
                 </div>
 
                 <span className="weekly-label">
@@ -56,7 +129,7 @@ function WeeklyProgress() {
             <div className="weekly-stats">
 
                 <div className="weekly-stat">
-                    <h2>{totalHours}h</h2>
+                    <h2>{totalHours.toFixed(1)}h</h2>
                     <p>Total Study Hours</p>
                 </div>
 
@@ -93,31 +166,44 @@ function WeeklyProgress() {
 
                         <XAxis
                             dataKey="day"
-                            tick={{ fill: 'var(--muted)', fontSize: 12 }}
+                            tick={{
+                                fill: 'var(--muted)',
+                                fontSize: 12,
+                            }}
                             axisLine={false}
                             tickLine={false}
                         />
 
                         <YAxis
-                            tick={{ fill: 'var(--muted)', fontSize: 12 }}
+                            tick={{
+                                fill: 'var(--muted)',
+                                fontSize: 12,
+                            }}
                             axisLine={false}
                             tickLine={false}
                             unit="h"
                         />
 
                         <Tooltip
-                            cursor={{ fill: 'var(--border)', opacity: 0.3 }}
+                            cursor={{
+                                fill: 'var(--border)',
+                                opacity: 0.3,
+                            }}
                             contentStyle={{
                                 backgroundColor: 'var(--surface)',
                                 border: '1px solid var(--border)',
                                 borderRadius: '8px',
                                 color: 'var(--text)',
                             }}
-                            formatter={(value) => [`${value} hours`, 'Study Time']}
+                            formatter={(value) => [
+                                `${value} hours`,
+                                'Actual Study Time',
+                            ]}
                         />
 
                         <Bar
-                            dataKey="hours"
+                            dataKey="actual"
+                            name="Actual Hours"
                             fill="#2563EB"
                             radius={[6, 6, 0, 0]}
                             barSize={32}
@@ -125,6 +211,20 @@ function WeeklyProgress() {
 
                     </BarChart>
                 </ResponsiveContainer>
+
+                <div className="weekly-session-counts">
+                    {weeklyData.map(day => (
+                        <div
+                            key={day.date}
+                            className="weekly-session-day"
+                        >
+                            <span>{day.day}</span>
+                            <strong>
+                                {day.sessions} sessions
+                            </strong>
+                        </div>
+                    ))}
+                </div>
 
             </div>
 
