@@ -15,10 +15,7 @@ function StudyPlanner() {
     const [startTime, setStartTime] = useState('');
     const [endTime, setEndTime] = useState('');
 
-    // Stores the ID of the session currently being edited
     const [editingSessionId, setEditingSessionId] = useState(null);
-
-
     const [loadingSessions, setLoadingSessions] = useState(true);
 
     useEffect(() => {
@@ -54,6 +51,16 @@ function StudyPlanner() {
     const currentYear = currentDate.getFullYear();
 
     const today = new Date();
+
+    const todayString = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, '0'),
+        String(today.getDate()).padStart(2, '0'),
+    ].join('-');
+
+    const upcomingDeadlines = sessions.filter(
+        (session) => session.date >= todayString
+    ).length;
 
     const firstDay = new Date(
         currentYear,
@@ -123,7 +130,6 @@ function StudyPlanner() {
         setShowForm(true);
     };
 
-    // Open the form with the existing session details
     const editSession = (session) => {
         setSubject(session.subject);
         setSessionDate(session.date);
@@ -132,7 +138,6 @@ function StudyPlanner() {
         setEditingSessionId(session.id);
         setShowForm(true);
     };
-
 
     const deleteSession = async (sessionId) => {
         const confirmDelete = window.confirm(
@@ -152,15 +157,12 @@ function StudyPlanner() {
             return;
         }
 
-        // Remove the deleted session from the UI
         setSessions((previousSessions) =>
             previousSessions.filter(
                 (session) => session.id !== sessionId
             )
         );
     };
-
-
 
     const saveSession = async () => {
         if (!subject.trim() || !sessionDate || !startTime || !endTime) {
@@ -173,7 +175,8 @@ function StudyPlanner() {
             return;
         }
 
-        const { data: { user }, error: userError } = await supabase.auth.getUser();
+        const { data: { user }, error: userError } =
+            await supabase.auth.getUser();
 
         if (userError || !user) {
             alert('Please log in again.');
@@ -183,7 +186,6 @@ function StudyPlanner() {
         let error;
 
         if (editingSessionId !== null) {
-            // Update an existing session in Supabase
             const result = await supabase
                 .from('study_sessions')
                 .update({
@@ -197,7 +199,6 @@ function StudyPlanner() {
             error = result.error;
 
         } else {
-            // Insert a new session into Supabase
             const result = await supabase
                 .from('study_sessions')
                 .insert({
@@ -219,7 +220,6 @@ function StudyPlanner() {
             return;
         }
 
-        // Refresh sessions from Supabase
         const { data, error: fetchError } = await supabase
             .from('study_sessions')
             .select('*')
@@ -242,7 +242,6 @@ function StudyPlanner() {
 
         resetForm();
     };
-
 
     const formatTime = (time) => {
         return new Date(`2000-01-01T${time}`).toLocaleTimeString(
@@ -302,8 +301,10 @@ function StudyPlanner() {
 
                 <div className="planner-card">
                     <span>Upcoming Deadlines</span>
-                    <h3>4</h3>
-                    <p>Assignments and exams</p>
+                    <h3>
+                        {loadingSessions ? '...' : upcomingDeadlines}
+                    </h3>
+                    <p>Upcoming scheduled sessions</p>
                 </div>
 
             </div>
@@ -321,7 +322,6 @@ function StudyPlanner() {
 
                         <div className="session-form-group">
                             <label>Subject Name</label>
-
                             <input
                                 type="text"
                                 placeholder="e.g. Artificial Intelligence"
@@ -332,7 +332,6 @@ function StudyPlanner() {
 
                         <div className="session-form-group">
                             <label>Study Date</label>
-
                             <input
                                 type="date"
                                 value={sessionDate}
@@ -342,7 +341,6 @@ function StudyPlanner() {
 
                         <div className="session-form-group">
                             <label>Start Time</label>
-
                             <input
                                 type="time"
                                 value={startTime}
@@ -352,7 +350,6 @@ function StudyPlanner() {
 
                         <div className="session-form-group">
                             <label>End Time</label>
-
                             <input
                                 type="time"
                                 value={endTime}
