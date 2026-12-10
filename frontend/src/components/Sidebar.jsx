@@ -23,6 +23,7 @@ const Sidebar = ({ activePage, setActivePage }) => {
             <div className="sidebar-brand">
                 <div className="brand-icon">S</div>
                 <div>
+                    <img> src= </img>
                     <h2>Study With Me</h2>
                     <p>Learn - Socialize - Practice</p>
                 </div>
