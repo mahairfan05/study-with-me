@@ -1,6 +1,7 @@
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import './StudyPlanner.css';
+import { supabase } from '../lib/supabaseClient';
 
 function StudyPlanner() {
     const [currentDate, setCurrentDate] = useState(new Date());
@@ -16,6 +17,38 @@ function StudyPlanner() {
 
     // Stores the ID of the session currently being edited
     const [editingSessionId, setEditingSessionId] = useState(null);
+
+
+    const [loadingSessions, setLoadingSessions] = useState(true);
+
+    useEffect(() => {
+        const fetchSessions = async () => {
+            const { data, error } = await supabase
+                .from('study_sessions')
+                .select('*')
+                .order('session_date')
+                .order('start_time');
+
+            if (error) {
+                console.error('Error loading sessions:', error.message);
+                setLoadingSessions(false);
+                return;
+            }
+
+            const formattedSessions = data.map((session) => ({
+                id: session.id,
+                subject: session.subject,
+                date: session.session_date,
+                startTime: session.start_time.slice(0, 5),
+                endTime: session.end_time.slice(0, 5),
+            }));
+
+            setSessions(formattedSessions);
+            setLoadingSessions(false);
+        };
+
+        fetchSessions();
+    }, []);
 
     const currentMonth = currentDate.getMonth();
     const currentYear = currentDate.getFullYear();
@@ -100,22 +133,36 @@ function StudyPlanner() {
         setShowForm(true);
     };
 
-    // Delete an existing session
-    const deleteSession = (sessionId) => {
+
+    const deleteSession = async (sessionId) => {
         const confirmDelete = window.confirm(
             'Are you sure you want to delete this study session?'
         );
 
-        if (confirmDelete) {
-            setSessions((previousSessions) =>
-                previousSessions.filter(
-                    (session) => session.id !== sessionId
-                )
-            );
+        if (!confirmDelete) return;
+
+        const { error } = await supabase
+            .from('study_sessions')
+            .delete()
+            .eq('id', sessionId);
+
+        if (error) {
+            console.error('Error deleting session:', error.message);
+            alert('Could not delete session: ' + error.message);
+            return;
         }
+
+        // Remove the deleted session from the UI
+        setSessions((previousSessions) =>
+            previousSessions.filter(
+                (session) => session.id !== sessionId
+            )
+        );
     };
 
-    const saveSession = () => {
+
+
+    const saveSession = async () => {
         if (!subject.trim() || !sessionDate || !startTime || !endTime) {
             alert('Please fill in all fields.');
             return;
@@ -126,39 +173,76 @@ function StudyPlanner() {
             return;
         }
 
-        if (editingSessionId !== null) {
-            // Update the existing session
-            setSessions((previousSessions) =>
-                previousSessions.map((session) =>
-                    session.id === editingSessionId
-                        ? {
-                            ...session,
-                            subject: subject.trim(),
-                            date: sessionDate,
-                            startTime,
-                            endTime,
-                        }
-                        : session
-                )
-            );
-        } else {
-            // Add a new session
-            const newSession = {
-                id: Date.now(),
-                subject: subject.trim(),
-                date: sessionDate,
-                startTime,
-                endTime,
-            };
+        const { data: { user }, error: userError } = await supabase.auth.getUser();
 
-            setSessions((previousSessions) => [
-                ...previousSessions,
-                newSession,
-            ]);
+        if (userError || !user) {
+            alert('Please log in again.');
+            return;
         }
+
+        let error;
+
+        if (editingSessionId !== null) {
+            // Update an existing session in Supabase
+            const result = await supabase
+                .from('study_sessions')
+                .update({
+                    subject: subject.trim(),
+                    session_date: sessionDate,
+                    start_time: startTime,
+                    end_time: endTime,
+                })
+                .eq('id', editingSessionId);
+
+            error = result.error;
+
+        } else {
+            // Insert a new session into Supabase
+            const result = await supabase
+                .from('study_sessions')
+                .insert({
+                    user_id: user.id,
+                    subject: subject.trim(),
+                    session_date: sessionDate,
+                    start_time: startTime,
+                    end_time: endTime,
+                })
+                .select()
+                .single();
+
+            error = result.error;
+        }
+
+        if (error) {
+            console.error('Error saving session:', error.message);
+            alert('Could not save session: ' + error.message);
+            return;
+        }
+
+        // Refresh sessions from Supabase
+        const { data, error: fetchError } = await supabase
+            .from('study_sessions')
+            .select('*')
+            .order('session_date')
+            .order('start_time');
+
+        if (fetchError) {
+            alert('Session saved, but refreshing the calendar failed.');
+            console.error(fetchError.message);
+            return;
+        }
+
+        setSessions(data.map((session) => ({
+            id: session.id,
+            subject: session.subject,
+            date: session.session_date,
+            startTime: session.start_time.slice(0, 5),
+            endTime: session.end_time.slice(0, 5),
+        })));
 
         resetForm();
     };
+
 
     const formatTime = (time) => {
         return new Date(`2000-01-01T${time}`).toLocaleTimeString(

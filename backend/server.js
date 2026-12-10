@@ -1,7 +1,7 @@
+
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
-import aiPlannerRoutes from "./routes/aiPlanner.js";
 import aiStudyPartnerRoutes from "./routes/aiStudyPartner.js";
 
 dotenv.config();
@@ -18,7 +18,6 @@ app.get("/", (req, res) => {
     res.send("Study With Me API is running!");
 });
 
-app.use("/api/ai-planner", aiPlannerRoutes);
 app.use("/api/ai-study-partner", aiStudyPartnerRoutes);
 
 const PORT = process.env.PORT || 5000;

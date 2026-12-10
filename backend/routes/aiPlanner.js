@@ -183,12 +183,18 @@ ${availableHours * 60} minutes.
         console.log("Number of days:", plan.days.length);
 
         return res.json({ plan });
-
     } catch (error) {
         console.error("AI Planner error:", error);
 
-        return res.status(500).json({
-            error: error.message || "Unable to generate study plan."
+        const isTemporaryError =
+            error.status === 503 ||
+            error.status === 429 ||
+            error.status === 500;
+
+        return res.status(isTemporaryError ? 503 : 500).json({
+            error: isTemporaryError
+                ? "The AI service is temporarily busy. Please try again in a minute."
+                : error.message || "Unable to generate study plan."
         });
     }
 });
